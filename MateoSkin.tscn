@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://dedfdujuat04d"]
+
+[ext_resource type="PackedScene" uid="uid://cgpmla1h56lgu" path="res://imported_models/meshy_model_1770932729.305.glb" id="1_hdukh"]
+[ext_resource type="ArrayMesh" uid="uid://c7hq6sluwp7l5" path="res://MateoSkinHighRes.res" id="2_6jnxm"]
+[ext_resource type="AnimationLibrary" uid="uid://geg4r8ryqw8p" path="res://MateoAnimations.res" id="2_8ui3m"]
+[ext_resource type="Script" uid="uid://clsfi1152s17o" path="res://SaltBurst.gd" id="2_g1ajf"]
+[ext_resource type="Script" uid="uid://dkqbs3s6duok3" path="res://salt_drawer.gd" id="4_sk7t6"]
+[ext_resource type="PackedScene" uid="uid://bu0k7l8kvlmng" path="res://salt_circle.tscn" id="5_xappu"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_sk7t6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hdukh"]
+animation = &"Armature|Idle_11|baselayer"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g1ajf"]
+animation = &"Armature|Idle_Turn_Left|baselayer"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8ui3m"]
+animation = &"Armature|Idle_Turn_Right|baselayer"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_xappu"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sk7t6"]
+animation = &"Armature|running|baselayer"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xappu"]
+animation = &"Armature|Charged_Slash|baselayer"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_g1ajf"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_6jnxm"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_sk7t6"]
+graph_offset = Vector2(-550.69336, 61.17344)
+nodes/output/position = Vector2(496, -16)
+nodes/Running/node = SubResource("AnimationNodeAnimation_sk7t6")
+nodes/Running/position = Vector2(-1168, 352)
+nodes/Locomotion/node = SubResource("AnimationNodeBlend2_xappu")
+nodes/Locomotion/position = Vector2(-832, 160)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_hdukh")
+nodes/Idle/position = Vector2(-1488, 192)
+nodes/Idleturnright/node = SubResource("AnimationNodeAnimation_8ui3m")
+nodes/Idleturnright/position = Vector2(-1008, 1136)
+nodes/Idleturnleft/node = SubResource("AnimationNodeAnimation_g1ajf")
+nodes/Idleturnleft/position = Vector2(-528, 1248)
+nodes/TurnSelect/node = SubResource("AnimationNodeBlend2_6jnxm")
+nodes/TurnSelect/position = Vector2(0, 1104)
+nodes/Attack/node = SubResource("AnimationNodeOneShot_sk7t6")
+nodes/Attack/position = Vector2(80, 32)
+nodes/SaltBurst/node = SubResource("AnimationNodeAnimation_xappu")
+nodes/SaltBurst/position = Vector2(-608, 368)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_g1ajf")
+nodes/TimeScale/position = Vector2(-240, 336)
+node_connections = [&"output", 0, &"Attack", &"Locomotion", 0, &"Idle", &"Locomotion", 1, &"Running", &"TurnSelect", 0, &"Idleturnright", &"TurnSelect", 1, &"Idleturnleft", &"Attack", 0, &"Locomotion", &"Attack", 1, &"TimeScale", &"TimeScale", 0, &"SaltBurst"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hdukh"]
+height = 3.0
+radius = 1.5
+
+[sub_resource type="Gradient" id="Gradient_sk7t6"]
+offsets = PackedFloat32Array(0, 0.7291667)
+colors = PackedColorArray(0.63866097, 0.6386611, 0.63866085, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xappu"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6jnxm"]
+width = 553
+noise = SubResource("FastNoiseLite_xappu")
+color_ramp = SubResource("Gradient_sk7t6")
+seamless = true
+seamless_blend_skirt = 0.247
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xappu"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9297146, 0.9297147, 0.9297146, 1)
+albedo_texture = SubResource("NoiseTexture2D_6jnxm")
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.7581918, 0.7581918, 0.7581917, 1)
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_6jnxm"]
+
+[sub_resource type="Curve3D" id="Curve3D_2p1mg"]
+
+[node name="MateoSkin" unique_id=1365538645 instance=ExtResource("1_hdukh")]
+
+[node name="MateoSkinHighRes" type="MeshInstance3D" parent="." index="0" unique_id=653117755]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 1, 0)
+visible = false
+mesh = ExtResource("2_6jnxm")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(184686385) index="0" unique_id=745103415]
+bones/0/position = Vector3(-3.7302148, 109.38762, 1.144707)
+bones/0/rotation = Quaternion(0.7683485, 0.033555366, -0.41217908, -0.48849067)
+bones/1/position = Vector3(0.974944, -0.81503564, -15.980598)
+bones/1/rotation = Quaternion(-0.6342322, 0.24228708, 0.13289708, 0.72206986)
+bones/2/rotation = Quaternion(0.28197783, 0.016488409, -0.0028962495, 0.95927495)
+bones/3/rotation = Quaternion(-0.46368176, 0.022653043, 0.10525165, 0.8794363)
+bones/4/rotation = Quaternion(-0.45457852, -0.010163872, 0.042528566, 0.88963276)
+bones/5/rotation = Quaternion(-0.51007056, 0.5994017, -0.05936443, 0.6140208)
+bones/6/rotation = Quaternion(0.2065854, -0.0017156902, -0.022961514, 0.97815764)
+bones/7/rotation = Quaternion(-0.50889385, 0.10794778, 0.07283183, 0.85092306)
+bones/8/position = Vector3(7.309164e-07, 14.021927, 7.5871103e-06)
+bones/8/rotation = Quaternion(-0.44707233, 0.13407516, -0.024577526, 0.88405097)
+bones/9/rotation = Quaternion(0.8015221, -0.026794532, -0.45299885, 0.38940537)
+bones/10/rotation = Quaternion(-0.055328757, 0.032830045, 0.0046099275, 0.99791765)
+bones/10/scale = Vector3(1.0000001, 1.0000002, 1.0000002)
+bones/11/rotation = Quaternion(-0.027835554, 0.04310428, -0.047061794, 0.9975733)
+bones/11/scale = Vector3(0.9999999, 1.0000004, 1.0000002)
+bones/12/position = Vector3(2.8070834, 2.1328557, 1.3477821)
+bones/12/rotation = Quaternion(0.5235661, 0.46651718, -0.33406785, 0.6297928)
+bones/13/position = Vector3(1.3623084e-06, 13.046168, -1.06855805e-05)
+bones/13/rotation = Quaternion(0.57201195, -0.21913272, -0.23549458, 0.75453657)
+bones/14/position = Vector3(-1.7875705e-06, 22.870035, -9.800047e-06)
+bones/14/rotation = Quaternion(0.11363815, 0.09559551, -0.018882193, 0.9887323)
+bones/15/position = Vector3(-8.6670605e-07, 18.213074, -5.9063113e-06)
+bones/15/rotation = Quaternion(0.12910382, 0.17032059, -0.08227017, 0.9734243)
+bones/16/position = Vector3(-2.5043495, 1.3507375, -1.8831484)
+bones/16/rotation = Quaternion(0.523134, -0.4767642, 0.5514406, 0.44152012)
+bones/17/position = Vector3(1.2503906e-06, 10.240038, 1.681874e-06)
+bones/17/rotation = Quaternion(0.5045702, 0.0063941237, 0.32918468, 0.7981262)
+bones/18/position = Vector3(3.5397188e-06, 24.585655, 1.263561e-07)
+bones/18/rotation = Quaternion(0.17327714, -0.19421545, -0.14285585, 0.9549072)
+bones/19/position = Vector3(-3.8583294e-06, 14.648587, -1.9579657e-06)
+bones/19/rotation = Quaternion(-0.23147275, -0.32238364, 0.12403913, 0.9094523)
+bones/20/rotation = Quaternion(0.00566985, 0.012607066, 0.02718566, 0.99953485)
+bones/20/scale = Vector3(1, 1, 0.9999999)
+bones/21/rotation = Quaternion(0.32709932, 0.0030187862, -0.0025062659, 0.9449819)
+bones/21/scale = Vector3(1, 0.99999976, 0.99999994)
+bones/22/position = Vector3(-0.15578032, 15.2397175, -9.417759)
+bones/22/scale = Vector3(1, 0.9999998, 1.0000001)
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=1518159104]
+libraries/ = ExtResource("2_8ui3m")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="3" unique_id=1952427651]
+unique_name_in_owner = true
+root_node = NodePath("%AnimationTree/..")
+tree_root = SubResource("AnimationNodeBlendTree_sk7t6")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Locomotion/blend_amount = 0.0
+parameters/TurnSelect/blend_amount = 0.0
+parameters/Attack/active = false
+parameters/Attack/internal_active = false
+parameters/Attack/request = 0
+parameters/TimeScale/scale = 4.0
+
+[node name="BurstAttack" type="Node3D" parent="." index="4" unique_id=1597684912]
+unique_name_in_owner = true
+script = ExtResource("2_g1ajf")
+
+[node name="BurstArea" type="Area3D" parent="BurstAttack" index="0" unique_id=62224833]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.3467392, 1.7324959)
+monitoring = false
+
+[node name="burstCollision" type="CollisionShape3D" parent="BurstAttack/BurstArea" index="0" unique_id=1085597048]
+unique_name_in_owner = true
+shape = SubResource("CylinderShape3D_hdukh")
+debug_color = Color(0.97589844, 0, 0.4195, 0.41960785)
+
+[node name="SaltDrawer" type="Node3D" parent="." index="5" unique_id=1679063517]
+script = ExtResource("4_sk7t6")
+salt_circle_scene = ExtResource("5_xappu")
+
+[node name="SaltMesh" type="MeshInstance3D" parent="SaltDrawer" index="0" unique_id=538354747]
+unique_name_in_owner = true
+top_level = true
+material_override = SubResource("StandardMaterial3D_xappu")
+mesh = SubResource("ImmediateMesh_6jnxm")
+
+[node name="SaltPath" type="Path3D" parent="SaltDrawer" index="1" unique_id=680736955]
+visible = false
+curve = SubResource("Curve3D_2p1mg")
+
+[node name="Timer" type="Timer" parent="SaltDrawer" index="2" unique_id=132006051]
+
+[node name="FloorRay" type="RayCast3D" parent="SaltDrawer" index="3" unique_id=684735926]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[connection signal="body_entered" from="BurstAttack/BurstArea" to="BurstAttack" method="_on_burst_area_body_entered"]

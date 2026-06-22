@@ -1,0 +1,39 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dx0lmum5q3ano"]
+
+[sub_resource type="VisualShaderNodeColorOp" id="VisualShaderNodeColorOp_hftha"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0.23, 0, 0)]
+expanded_output_ports = [0]
+operator = 8
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_637j2"]
+constant = Color(0.20784314, 0.24313726, 1, 1)
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_s562m"]
+constant = Color(1, 1, 0.28627452, 1)
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_f4pbt"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0, 0, 0), 2, Vector3(1, 1, 1)]
+op_type = 4
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_swrns"]
+
+[sub_resource type="VisualShaderNodeTexture3D" id="VisualShaderNodeTexture3D_bti01"]
+texture = SubResource("NoiseTexture3D_swrns")
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_imcot"]
+constant = Color(0.078431375, 0.09803922, 1, 1)
+
+[resource]
+nodes/vertex/2/node = SubResource("VisualShaderNodeTexture3D_bti01")
+nodes/vertex/2/position = Vector2(-288, 224)
+nodes/vertex/3/node = SubResource("VisualShaderNodeColorConstant_imcot")
+nodes/vertex/3/position = Vector2(80, 448)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorOp_hftha")
+nodes/fragment/2/position = Vector2(-144, 192)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorConstant_637j2")
+nodes/fragment/3/position = Vector2(-624, 304)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorConstant_s562m")
+nodes/fragment/4/position = Vector2(-480, 144)
+nodes/fragment/5/node = SubResource("VisualShaderNodeClamp_f4pbt")
+nodes/fragment/5/position = Vector2(128, 96)
+nodes/fragment/connections = PackedInt32Array(2, 0, 5, 0, 5, 0, 0, 0, 3, 0, 2, 0, 4, 0, 2, 1)

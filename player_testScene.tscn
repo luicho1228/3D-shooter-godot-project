@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://6x0o21evxswd"]
+
+[ext_resource type="PackedScene" uid="uid://crf8clqwxkhjv" path="res://player.scn" id="1_yjcha"]
+[ext_resource type="PackedScene" uid="uid://cpg4qm2undf6v" path="res://Enemy_Demon.tscn" id="2_rdwij"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvfeh"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2atia"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vixnb"]
+
+[node name="Node3D" type="Node3D" unique_id=1881315391]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=354706283]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=169722986]
+shape = SubResource("BoxShape3D_uvfeh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=571891462]
+mesh = SubResource("BoxMesh_2atia")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=307608975]
+transform = Transform3D(0.7067241, 0.6285455, -0.32476395, -6.6924066e-09, 0.4590373, 0.888417, 0.70748925, -0.62786573, 0.3244127, -9.21555, 5.058097, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=990605212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.768795, 0.7440975, 11.556688)
+mesh = SubResource("BoxMesh_vixnb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=151455072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.264038, 0.7440975, -18.703484)
+mesh = SubResource("BoxMesh_vixnb")
+
+[node name="Player" parent="." unique_id=1585771521 instance=ExtResource("1_yjcha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2672518, 0)
+
+[node name="EnemyCharacter" parent="." unique_id=781733258 instance=ExtResource("2_rdwij")]
+transform = Transform3D(-0.99382615, 0, 0.110948466, 0, 1, 0, -0.110948466, 0, -0.99382615, -13.00676, 0.24857485, 20.623854)

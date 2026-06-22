@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ceo35w3svi6nr"]
+
+[ext_resource type="Script" uid="uid://dyhn24m8adxr3" path="res://state_machine_control/state_machine.gd" id="1_f5w6r"]
+[ext_resource type="Script" uid="uid://cx4d6ummh8dp0" path="res://state_machine_control/state_base.gd" id="2_5atfj"]
+
+[node name="StateMachine" type="Node" unique_id=394166191 node_paths=PackedStringArray("default_state")]
+script = ExtResource("1_f5w6r")
+default_state = NodePath("Node")
+
+[node name="Node" type="Node" parent="." unique_id=1727844752]
+script = ExtResource("2_5atfj")

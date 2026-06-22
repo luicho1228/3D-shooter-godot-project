@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cpg4qm2undf6v"]
+
+[ext_resource type="Script" uid="uid://balmo5jya01oh" path="res://enemy_01.gd" id="1_o70de"]
+[ext_resource type="PackedScene" uid="uid://bxhcib2868se" path="res://enemy_demon_01.tscn" id="2_o70de"]
+[ext_resource type="PackedScene" uid="uid://ceo35w3svi6nr" path="res://state_machine_control/state_machine.tscn" id="3_llo85"]
+[ext_resource type="Script" uid="uid://fot2anx3c0tk" path="res://state_machine_control/Enemy_State_Machine/Enemy_state_idle.gd" id="4_wr7se"]
+[ext_resource type="Script" uid="uid://brvccbu2mb12g" path="res://state_machine_control/Enemy_State_Machine/enemy_state_chase.gd" id="5_wr7se"]
+[ext_resource type="Script" uid="uid://d30tn87hyn7e3" path="res://state_machine_control/Enemy_State_Machine/enemy_state_attack.gd" id="6_y1wdl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vmvlu"]
+height = 2.1455078
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p7fa8"]
+radius = 15.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o70de"]
+radius = 3.5
+
+[node name="EnemyCharacter" type="Node3D" unique_id=781733258]
+metadata/__editor_changed = true
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1598772694 groups=["enemy"]]
+script = ExtResource("1_o70de")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1000070323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0727539, 0)
+shape = SubResource("CapsuleShape3D_vmvlu")
+
+[node name="Enemy_demon_01" parent="CharacterBody3D" unique_id=875900463 instance=ExtResource("2_o70de")]
+unique_name_in_owner = true
+
+[node name="DetectionArea" type="Area3D" parent="CharacterBody3D" unique_id=1429950448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/DetectionArea" unique_id=1758761440]
+shape = SubResource("SphereShape3D_p7fa8")
+
+[node name="AttackArea" type="Area3D" parent="CharacterBody3D" unique_id=429544443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/AttackArea" unique_id=2028547819]
+shape = SubResource("SphereShape3D_o70de")
+
+[node name="StateMachine" parent="CharacterBody3D" unique_id=394166191 node_paths=PackedStringArray("default_state") instance=ExtResource("3_llo85")]
+default_state = NodePath("EnemyStateIdle")
+
+[node name="EnemyStateIdle" type="Node" parent="CharacterBody3D/StateMachine" unique_id=292970631]
+script = ExtResource("4_wr7se")
+
+[node name="EnemyStateChase" type="Node" parent="CharacterBody3D/StateMachine" unique_id=2138044773]
+script = ExtResource("5_wr7se")
+
+[node name="EnemyStateAttack" type="Node" parent="CharacterBody3D/StateMachine" unique_id=2142459137]
+script = ExtResource("6_y1wdl")

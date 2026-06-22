@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bxhcib2868se"]
+
+[ext_resource type="PackedScene" uid="uid://bvts2k11xe8cq" path="res://imported_models/Enemy_demon_01.glb" id="1_cqx6r"]
+[ext_resource type="Animation" uid="uid://l53o7d2dcq1m" path="res://animations/Enemy01_animation/Armature_Idle_baselayer.res" id="2_4umf7"]
+[ext_resource type="Animation" uid="uid://bdv0yvqc1tpj4" path="res://animations/Enemy01_animation/Armature_running_baselayer.res" id="3_10vtq"]
+[ext_resource type="Animation" uid="uid://drl3pk44vuwxf" path="res://animations/Enemy01_animation/Armature_Male_Run_Forward_Pick_Up_Left_baselayer.res" id="3_blqx5"]
+[ext_resource type="Animation" uid="uid://d1tal26sow32s" path="res://animations/Enemy01_animation/attackTest.res" id="4_10vtq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10vtq"]
+size = Vector3(50, 54.99121, 43.093628)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blqx5"]
+size = Vector3(30, 30, 30)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_blqx5"]
+_data = {
+&"Armature_Idle_baselayer": ExtResource("2_4umf7"),
+&"Armature_Male_Run_Forward_Pick_Up_Left_baselayer": ExtResource("3_blqx5"),
+&"Armature_running_baselayer": ExtResource("3_10vtq"),
+&"attackTest": ExtResource("4_10vtq")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4umf7"]
+animation = &"Enemy_Animations/Armature_Idle_baselayer"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_10vtq"]
+animation = &"Enemy_Animations/Armature_running_baselayer"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_blqx5"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_4umf7")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_10vtq")
+blend_point_1/pos = 1.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_blqx5"]
+animation = &"Enemy_Animations/attackTest"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nrp6g"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qoat4"]
+xfade_time = 3.0
+break_loop_at_end = true
+advance_mode = 2
+advance_condition = &"Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4elsj"]
+xfade_time = 0.5
+advance_mode = 2
+advance_condition = &"Attacking"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qoat4"]
+states/Enemy_locomotion/node = SubResource("AnimationNodeBlendSpace1D_blqx5")
+states/Enemy_locomotion/position = Vector2(416.4, 59.78143)
+states/attack_combo_test/node = SubResource("AnimationNodeAnimation_blqx5")
+states/attack_combo_test/position = Vector2(693.2, 59.787827)
+transitions = ["Start", "Enemy_locomotion", SubResource("AnimationNodeStateMachineTransition_nrp6g"), "attack_combo_test", "Enemy_locomotion", SubResource("AnimationNodeStateMachineTransition_qoat4"), "Enemy_locomotion", "attack_combo_test", SubResource("AnimationNodeStateMachineTransition_4elsj")]
+
+[node name="Enemy_demon_01" unique_id=875900463 instance=ExtResource("1_cqx6r")]
+metadata/__editor_changed = true
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1319472659) index="0" unique_id=316858903]
+bones/0/position = Vector3(-0.19200407, 90.26754, 253.02687)
+bones/0/rotation = Quaternion(0.037765075, -0.45690665, -0.05907928, 0.88674676)
+bones/1/position = Vector3(9.548876, -9.0944805, -0.056161143)
+bones/1/rotation = Quaternion(0.7992677, 0.29540458, -0.3099134, 0.42173573)
+bones/2/position = Vector3(-2.173467e-06, 36.222908, -5.4303423e-06)
+bones/2/rotation = Quaternion(0.46622667, 0.014135328, -0.0012892477, 0.8845515)
+bones/3/position = Vector3(-2.354006e-06, 37.17793, 2.0466302e-06)
+bones/3/rotation = Quaternion(-0.32389104, -0.11273451, 0.05391683, 0.9378052)
+bones/4/rotation = Quaternion(-0.5012713, -0.03355752, 0.017541045, 0.8644613)
+bones/5/rotation = Quaternion(0.8824148, -0.21394944, 0.3610842, 0.21257445)
+bones/6/rotation = Quaternion(0.4312593, -0.025605535, -0.024816602, 0.90152323)
+bones/7/position = Vector3(5.1172697e-07, 35.121117, 1.928974e-06)
+bones/7/rotation = Quaternion(-0.4220551, 0.07891222, -0.14800489, 0.8909192)
+bones/8/rotation = Quaternion(-0.4842768, 0.08078827, 0.00816616, 0.87113875)
+bones/9/position = Vector3(0.23149921, 11.793892, 0.5839767)
+bones/9/rotation = Quaternion(0.26523972, -0.00401715, -0.027365936, 0.96378577)
+bones/10/position = Vector3(3.4645193e-06, 11.8105955, 5.4532375e-06)
+bones/10/rotation = Quaternion(0.06805427, -0.0018088385, -0.028388208, 0.997276)
+bones/11/position = Vector3(6.093225e-06, 11.81061, 7.4985714e-06)
+bones/11/rotation = Quaternion(-0.026099358, 0.005152431, -0.0011816983, 0.99964535)
+bones/12/position = Vector3(3.8952532, 4.8402596, -0.4418443)
+bones/12/rotation = Quaternion(0.57227004, 0.48670605, -0.43277493, 0.4983273)
+bones/13/position = Vector3(-7.219459e-06, 15.878111, 2.3918135e-06)
+bones/13/rotation = Quaternion(0.34654903, 0.09230622, -0.121537425, 0.92553335)
+bones/14/position = Vector3(-1.3023291e-06, 24.19718, 3.4310447e-06)
+bones/14/rotation = Quaternion(-0.5164086, -0.14259927, 0.34030956, 0.7727723)
+bones/15/position = Vector3(-2.9453477e-06, 24.110842, 2.369463e-06)
+bones/15/rotation = Quaternion(0.019874994, -0.22986974, 0.30999887, 0.9223154)
+bones/16/position = Vector3(-3.9546714, 4.696882, -0.37239283)
+bones/16/rotation = Quaternion(-0.6088466, 0.44644755, -0.45925042, -0.46805927)
+bones/17/position = Vector3(-6.877922e-06, 15.572098, -8.398727e-06)
+bones/17/rotation = Quaternion(0.33227304, -0.45430213, -0.082547925, 0.8224295)
+bones/18/position = Vector3(-9.591875e-06, 22.844255, 7.4102663e-06)
+bones/18/rotation = Quaternion(-0.35660326, 0.123502776, -0.15965022, 0.91219133)
+bones/19/position = Vector3(-1.4780624e-05, 23.691544, -2.5988163e-07)
+bones/19/rotation = Quaternion(-0.07303476, -0.39976934, -0.277701, 0.8704784)
+bones/20/rotation = Quaternion(-0.1277382, 0.17930447, -0.04369442, 0.9744864)
+bones/21/rotation = Quaternion(0.15820992, 0.25602394, -0.118313156, 0.9462682)
+bones/22/position = Vector3(0.21622668, 23.530016, -9.019232)
+bones/22/rotation = Quaternion(-0.18199126, 2.435967e-07, -0.004363615, 0.9832905)
+bones/23/rotation = Quaternion(0.5454866, -1.4738518e-07, 0.013077061, 0.8380175)
+
+[node name="rightHandAttachment" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=219935172]
+transform = Transform3D(0.9350738, -0.33054757, 0.12796366, -0.34178448, -0.93649995, 0.07842913, 0.09391335, -0.11707309, -0.9886727, -38.49378, 103.80397, 220.86635)
+bone_name = "RightHand"
+bone_idx = 19
+
+[node name="RightHitBox" type="Area3D" parent="Armature/Skeleton3D/rightHandAttachment" index="0" unique_id=580710028]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/rightHandAttachment/RightHitBox" index="0" unique_id=1305113629]
+transform = Transform3D(-0.3826803, -2.682209e-07, -0.9238795, -4.61936e-06, 0.99999803, 7.450581e-09, 0.9238786, 3.5762787e-07, -0.38268358, 2.3837357, 13.539631, -0.73254776)
+shape = SubResource("BoxShape3D_10vtq")
+debug_color = Color(0.9895218, 0, 0.29491398, 0.41960785)
+
+[node name="hipsTrackAttachment" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=356823349]
+transform = Transform3D(0.57549196, 0.07026648, -0.81478304, -0.13928692, 0.99016684, -0.012988682, 0.8058586, 0.12096352, 0.5796202, -0.19200407, 90.26754, 253.02687)
+bone_name = "Hips"
+bone_idx = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Armature/Skeleton3D/hipsTrackAttachment" index="0" unique_id=931564287]
+mesh = SubResource("BoxMesh_blqx5")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1899467098]
+libraries/Enemy_Animations = SubResource("AnimationLibrary_blqx5")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=2033018819]
+callback_mode_process = 0
+tree_root = SubResource("AnimationNodeStateMachine_qoat4")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/Attacking = false
+parameters/conditions/Idle = false
+parameters/Enemy_locomotion/blend_position = 0.01666666666666666

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c7lwuplvpp4ln"]
+
+[ext_resource type="Script" uid="uid://c7wf604uvtjm6" path="res://SaltStroke.gd" id="1_8d3tl"]
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_sqr57"]
+
+[node name="SaltStroke" type="Node3D" unique_id=1981481179]
+script = ExtResource("1_8d3tl")
+
+[node name="SaltMesh" type="MeshInstance3D" parent="." unique_id=1298402220]
+unique_name_in_owner = true
+top_level = true
+mesh = SubResource("ImmediateMesh_sqr57")

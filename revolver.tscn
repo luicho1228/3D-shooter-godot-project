@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdjm7pwyiqbfo"]
+
+[ext_resource type="PackedScene" uid="uid://ci1143jeteto4" path="res://imported_models/meshy_model_1776296783.78.glb" id="1_wulko"]
+
+[node name="revolver" unique_id=519886720 instance=ExtResource("1_wulko")]
+
+[node name="output" parent="." index="0" unique_id=756632734]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
